@@ -46,6 +46,7 @@ test("movement clamps at grid boundaries", () => {
     env.step([Action.Up, Action.Left]);
   }
   const [agent0] = env.getAgentPositions();
+  assert.ok(agent0);
   assert.equal(agent0.y, 0);
   const [, agent1] = env.getAgentPositions();
   assert.equal(agent1.x, 0);

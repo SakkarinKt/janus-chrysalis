@@ -15,9 +15,13 @@
 // Raising the baseline here keeps this new diagnostic in the same unfixed-and-tracked bucket as
 // its neighbors instead of silencing only this one line with a narrow `!`/`as` that the other four
 // don't have — consistency within one function over a locally "cleaner" diff.
+//
+// 2026-12-03 (project pilot): -3, 44 -> 41. Fixed `src/env/gridworld.ts` step() `actions[i]` and
+// observe() partner lookup with explicit invariant guards, and narrowed `agent0` in
+// `test/env/gridworld.test.ts` with `assert.ok` — no `!`/`as`.
 import { spawnSync } from "node:child_process";
 
-const BASELINE_IN_REPO_ERRORS = 44;
+const BASELINE_IN_REPO_ERRORS = 41;
 
 const result = spawnSync("npx", ["tsc", "--noEmit"], { encoding: "utf8" });
 const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;

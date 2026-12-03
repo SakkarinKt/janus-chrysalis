@@ -74,7 +74,15 @@ export class CooperativeGridWorld {
       throw new Error("Episode already finished; call reset() before stepping further.");
     }
 
-    this.agentPositions = this.agentPositions.map((pos, i) => this.applyAction(pos, actions[i]));
+    this.agentPositions = this.agentPositions.map((pos, i) => {
+      const action = actions[i];
+      // Unreachable while agentPositions.length === NUM_AGENTS === actions.length (checked above);
+      // fail loudly rather than let applyAction's `default` branch treat a missing action as Stay.
+      if (action === undefined) {
+        throw new Error(`step(): no action for agent ${i}`);
+      }
+      return this.applyAction(pos, action);
+    });
     this.currentStep += 1;
 
     const reward = this.computeReward();
@@ -179,6 +187,10 @@ export class CooperativeGridWorld {
         vec.push(...this.relativeEntry(self, landmark, this.config.viewRadius));
       }
       const other = this.agentPositions[1 - i];
+      // Unreachable with exactly NUM_AGENTS = 2 agents placed by reset().
+      if (other === undefined) {
+        throw new Error(`observe(): no partner at index ${1 - i}`);
+      }
       vec.push(...this.relativeEntry(self, other, this.partnerViewRadius));
       return vec;
     });
